@@ -2,7 +2,7 @@ Below is the list of filters which are present in the plugin to edit content in 
 
 1. `wcal_reminder_email_qty_header` - Used to edit the column name for the Quantity column in the {{products.cart}} merge tag.
 
-Parameters: string $qty_header
+Parameters: string $qty_header - Column Name for Qty.
 
 Example:
 `add_filter( 'wcal_reminder_email_qty_header', 'change_qty_header', 10, 1 );
@@ -13,7 +13,7 @@ return $qty_header;
 
 2. `wcal_reminder_email_price_header` - Used to edit the column name for the Price column in the {{products.cart}} merge tag.
 
-Parameters: string $price_header
+Parameters: string $price_header - Column Name for Price
 
 Example:
 `add_filter( 'wcal_reminder_email_price_header', 'change_price_header', 10, 1 );
@@ -24,7 +24,7 @@ return $price_header;
 
 3. `wcal_reminder_email_line_subtotal_header` - Used to edit the column name for the Line Subtotal column in the {{products.cart}} merge tag.
 
-Parameters: string $line_subtotal_header
+Parameters: string $line_subtotal_header - Column Name for Subtotal
 
 Example:
 `add_filter( 'wcal_reminder_email_line_subtotal_header', 'change_subtotal_header', 10, 1 );
