@@ -1,5 +1,6 @@
 Below is the list of filters which are present in the plugin to edit content in reminder emails.
 
+**Hide/Edit the Quantity column in the reminder emails:**
 1. `wcal_reminder_email_qty_header` - Used to edit the column name for the Quantity column in the {{products.cart}} merge tag.
 
 Parameters: string $qty_header - Column Name for Qty.
@@ -13,7 +14,24 @@ return $qty_header;
 }
 ```
 
-2. `wcal_reminder_email_price_header` - Used to edit the column name for the Price column in the {{products.cart}} merge tag.
+2. `wcal_reminder_email_qty_value` - Used to edit the column value for the Quantity column in the {{products.cart}} merge tag. This filter will be run for each product row in the cart table displayed in the reminder emails.
+
+Parameters: 
+integer $quantity_total - Qty of the item present in the cart
+
+Example:
+```
+add_filter( 'wcal_reminder_email_qty_value', 'change_qty_value', 10, 1 );
+function change_qty_value( $quantity_total ) {
+$quantity_total = ''; // No qty will be displayed.
+return $quantity_total ;
+}
+```
+
+When both the above filters return blank values, the Quantity column will be hidden in the reminder email.
+
+**Hide/Edit the Price column in reminder emails**
+3. `wcal_reminder_email_price_header` - Used to edit the column name for the Price column in the {{products.cart}} merge tag.
 
 Parameters: string $price_header - Column Name for Price
 
@@ -26,20 +44,24 @@ return $price_header;
 }
 ```
 
-3. `wcal_reminder_email_line_subtotal_header` - Used to edit the column name for the Line Subtotal column in the {{products.cart}} merge tag.
+4. `wcal_reminder_email_price_value` - Used to edit the column value for the Price column in the {{products.cart}} merge tag.
 
-Parameters: string $line_subtotal_header - Column Name for Subtotal
+Parameters: 
+string $item_subtotal - Item Price in `wc_price()` format.
 
 Example:
 ```
-add_filter( 'wcal_reminder_email_line_subtotal_header', 'change_subtotal_header', 10, 1 );
-function change_subtotal_header( $line_subtotal_header ) {
-$price_header = 'Subtotal';
-return $line_subtotal_header;
+add_filter( 'wcal_reminder_email_price_value', 'change_price_value', 10, 1 );
+function change_price_value( $item_subtotal) {
+$item_subtotal = ''; // Hide the price.
+return $item_subtotal;
 }
 ```
 
-4. `wcal_reminder_email_after_product_name` - Used to edit the product name displayed in the Name column in the {{products.cart}} merge tag.
+When both the above filters return blank values, the Price column will be hidden in the reminder email.
+
+**Edit Product name in reminder emails.**
+5. `wcal_reminder_email_after_product_name` - Used to edit the product name displayed in the Name column in the {{products.cart}} merge tag. This filter will be run for each product row in the cart table displayed in the reminder emails.
 
 Parameters: 
 string $product_name - Product Name to be displayed
@@ -55,35 +77,21 @@ return $product_name;
 }
 ```
 
-5. `wcal_reminder_email_qty_value` - Used to edit the column value for the Quantity column in the {{products.cart}} merge tag.
+**Hide/Edit Line Subtotal column in reminder emails.**
+6. `wcal_reminder_email_line_subtotal_header` - Used to edit the column name for the Line Subtotal column in the {{products.cart}} merge tag. This filter will be run for each product row in the cart table displayed in the reminder emails.
 
-Parameters: 
-integer $quantity_total - Qty of the item present in the cart
-
-Example:
-```
-add_filter( 'wcal_reminder_email_qty_value', 'change_qty_value', 10, 1 );
-function change_qty_value( $quantity_total ) {
-$quantity_total = ''; // No qty will be displayed.
-return $quantity_total ;
-}
-```
-
-6. `wcal_reminder_email_price_value` - Used to edit the column value for the Price column in the {{products.cart}} merge tag.
-
-Parameters: 
-string $item_subtotal - Item Price in `wc_price()` format.
+Parameters: string $line_subtotal_header - Column Name for Subtotal
 
 Example:
 ```
-add_filter( 'wcal_reminder_email_price_value', 'change_price_value', 10, 1 );
-function change_price_value( $item_subtotal) {
-$item_subtotal = ''; // Hide the price.
-return $item_subtotal;
+add_filter( 'wcal_reminder_email_line_subtotal_header', 'change_subtotal_header', 10, 1 );
+function change_subtotal_header( $line_subtotal_header ) {
+$price_header = 'Subtotal';
+return $line_subtotal_header;
 }
 ```
 
-7. `wcal_reminder_email_line_subtotal_value` - Used to edit the column value for the Line Subtotal column in the {{products.cart}} merge tag.
+7. `wcal_reminder_email_line_subtotal_value` - Used to edit the column value for the Line Subtotal column in the {{products.cart}} merge tag. This filter will be run for each product row in the cart table displayed in the reminder emails.
 
 Parameters: 
 string $item_total_display - Line Subtotal in `wc_price()` format.
@@ -97,6 +105,9 @@ return $item_total_display;
 }
 ```
 
+When both the above filters return blank values, the Line Subtotal column will be hidden in the reminder email.
+
+**Hide/Edit the Cart total title & value.**
 8. `wcal_reminder_email_cart_total_title` - Used to edit the Cart Total title in the {{products.cart}} merge tag.
 
 Parameters: 
@@ -124,3 +135,4 @@ $cart_total = ''; // Hide the cart total.
 return $cart_total;
 }
 ```
+When both the above filters return blank values, the Cart totals row will be hidden in the reminder email.
