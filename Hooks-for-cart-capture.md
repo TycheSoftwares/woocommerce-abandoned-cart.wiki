@@ -5,7 +5,9 @@ Below are the hooks which are available for cart capturing.
 `wcal_restrict_user` - Used to restrict abandoned carts for a particular user from being captured.
 
 Parameters:
+
 boolean $wcal_user_restricted - true - Restrict| false - Do not restrict.
+
 integer $user_id - Registered User ID
 
 Example
