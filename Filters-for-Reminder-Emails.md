@@ -72,7 +72,7 @@ return $quantity_total ;
 6. `wcal_reminder_email_price_value` - Used to edit the column value for the Price column in the {{products.cart}} merge tag.
 
 Parameters: 
-float $item_subtotal - Item Price.
+string $item_subtotal - Item Price in `wc_price()` format.
 
 Example:
 ```
@@ -86,7 +86,7 @@ return $item_subtotal;
 7. `wcal_reminder_email_line_subtotal_value` - Used to edit the column value for the Line Subtotal column in the {{products.cart}} merge tag.
 
 Parameters: 
-string $item_total_display - Line Subtotal
+string $item_total_display - Line Subtotal in `wc_price()` format.
 
 Example:
 ```
