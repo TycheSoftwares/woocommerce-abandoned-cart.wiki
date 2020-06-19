@@ -89,7 +89,7 @@ Example:
 ```
 add_filter( 'wcal_reminder_email_line_subtotal_header', 'change_subtotal_header', 10, 1 );
 function change_subtotal_header( $line_subtotal_header ) {
-$price_header = 'Subtotal';
+$line_subtotal_header = 'Subtotal';
 return $line_subtotal_header;
 }
 ```
