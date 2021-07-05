@@ -145,6 +145,7 @@ When both the above filters return blank values, the Cart totals row will be hid
 
 Parameters: 
 string $wcap_sku - Product SKU
+
 int $product_id - Product ID/Variation ID
 
 Example:
