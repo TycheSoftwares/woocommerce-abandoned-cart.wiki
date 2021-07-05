@@ -140,3 +140,19 @@ return $cart_total;
 }
 ```
 When both the above filters return blank values, the Cart totals row will be hidden in the reminder email.
+
+10. `wcal_email_sku` - Used to edit the SKU of the products in the {{products.cart}} merge tag.
+
+Parameters: 
+string $wcap_sku - Product SKU
+int $product_id - Product ID/Variation ID
+
+Example:
+```
+add_filter( 'wcal_email_sku', 'hide_sku', 10, 2 );
+function hide_sku( $sku, $product_id ) {
+	$sku = '';
+	return $sku;
+}
+```
+When returned as blanks, the SKU will be hidden in the reminder email.
