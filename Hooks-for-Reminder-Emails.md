@@ -167,7 +167,9 @@ Return true: Cart condition is considered matched & the reminder email will be s
 Return false: Cart condition is considered to fail the match and the reminder email will not be sent.
 
 Parameters:
+
 object $cart - Abandoned Cart object as saved in the DB.
+
 int $cart_id - Abandoned Cart ID .
 
 Example
