@@ -158,6 +158,7 @@ function hide_sku( $sku, $product_id ) {
 ```
 When returned as blanks, the SKU will be hidden in the reminder email.
 
+**Send reminder emails even if the cart total is zero:**
 11. `wcal_check_cart_total` - Send the abandoned cart reminder email if the cart total is 0:
 
 Return true: Cart condition is considered matched & the reminder email will be sent.
@@ -175,4 +176,4 @@ function wcal_item_cart_total( $return_value, $cart_id) {
 }
 add_filter( 'wcal_check_cart_total', 'wcal_item_cart_total', 10 , 2 );
 ```
-The above will send the emails for all the carts.
+The above will send the emails for all the carts irrespective of the cart total or product prices.
