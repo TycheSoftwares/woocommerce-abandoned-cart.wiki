@@ -1,6 +1,6 @@
 Below is the list of filters which are present in the plugin to edit content in reminder emails.
 
-###Hide/Edit the Quantity column in the reminder emails:
+### Hide/Edit the Quantity column in the reminder emails:
 1. `wcal_reminder_email_qty_header` - Used to edit the column name for the Quantity column in the {{products.cart}} merge tag.
 
 Parameters: string $qty_header - Column Name for Qty.
