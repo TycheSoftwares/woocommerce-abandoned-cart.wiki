@@ -1,6 +1,6 @@
 Below is the list of filters which are present in the plugin to edit content in reminder emails.
 
-**Hide/Edit the Quantity column in the reminder emails:**
+###Hide/Edit the Quantity column in the reminder emails:
 1. `wcal_reminder_email_qty_header` - Used to edit the column name for the Quantity column in the {{products.cart}} merge tag.
 
 Parameters: string $qty_header - Column Name for Qty.
@@ -30,7 +30,7 @@ return $quantity_total ;
 
 When both the above filters return blank values, the Quantity column will be hidden in the reminder email.
 
-**Hide/Edit the Price column in reminder emails**
+###Hide/Edit the Price column in reminder emails
 
 3. `wcal_reminder_email_price_header` - Used to edit the column name for the Price column in the {{products.cart}} merge tag.
 
@@ -61,7 +61,7 @@ return $item_subtotal;
 
 When both the above filters return blank values, the Price column will be hidden in the reminder email.
 
-**Edit Product name in reminder emails.**
+###Edit Product name in reminder emails.
 
 5. `wcal_reminder_email_after_product_name` - Used to edit the product name displayed in the Name column in the {{products.cart}} merge tag. This filter will be run for each product row in the cart table displayed in the reminder emails.
 
@@ -79,7 +79,7 @@ return $product_name;
 }
 ```
 
-**Hide/Edit Line Subtotal column in reminder emails.**
+###Hide/Edit Line Subtotal column in reminder emails.
 
 6. `wcal_reminder_email_line_subtotal_header` - Used to edit the column name for the Line Subtotal column in the {{products.cart}} merge tag. This filter will be run for each product row in the cart table displayed in the reminder emails.
 
@@ -110,7 +110,7 @@ return $item_total_display;
 
 When both the above filters return blank values, the Line Subtotal column will be hidden in the reminder email.
 
-**Hide/Edit the Cart total title & value.**
+###Hide/Edit the Cart total title & value.
 
 8. `wcal_reminder_email_cart_total_title` - Used to edit the Cart Total title in the {{products.cart}} merge tag.
 
@@ -158,7 +158,7 @@ function hide_sku( $sku, $product_id ) {
 ```
 When returned as blanks, the SKU will be hidden in the reminder email.
 
-**Send reminder emails even if the cart total is zero:**
+###Send reminder emails even if the cart total is zero:
 
 11. `wcal_check_cart_total` - Send the abandoned cart reminder email if the cart total is 0:
 
@@ -182,7 +182,7 @@ add_filter( 'wcal_check_cart_total', 'wcal_item_cart_total', 10 , 2 );
 The above will send the emails for all the carts irrespective of the cart total or product prices.
 
 ***
-**Hide/Edit the Product Image column in the reminder emails:**
+###Hide/Edit the Product Image column in the reminder emails:
 1. `wcal_reminder_email_img_header` - Used to edit the column name for the Product Image column in the {{products.cart}} merge tag.
 
 Parameters: string $img_header - Column Name for Image.
@@ -213,7 +213,7 @@ return $img_col;
 When both the above filters return blank values, the Product Image column will be hidden in the reminder email.
 
 ***
-**Hide/Edit the Product Name column in the reminder emails:**
+###Hide/Edit the Product Name column in the reminder emails:
 1. `wcal_reminder_email_product_header` - Used to edit the column name for the Product Name column in the {{products.cart}} merge tag.
 
 Parameters: string $product_name_header - Column Name for Product Name.
@@ -243,3 +243,4 @@ return $prod_col;
 
 When both the above filters return blank values, the Product Name column will be hidden in the reminder email.
 
+***
