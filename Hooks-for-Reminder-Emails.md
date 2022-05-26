@@ -180,3 +180,66 @@ function wcal_item_cart_total( $return_value, $cart_id) {
 add_filter( 'wcal_check_cart_total', 'wcal_item_cart_total', 10 , 2 );
 ```
 The above will send the emails for all the carts irrespective of the cart total or product prices.
+
+***
+**Hide/Edit the Product Image column in the reminder emails:**
+1. `wcal_reminder_email_img_header` - Used to edit the column name for the Product Image column in the {{products.cart}} merge tag.
+
+Parameters: string $img_header - Column Name for Image.
+
+Example:
+```
+add_filter( 'wcal_reminder_email_img_header', 'change_img_header', 10, 1 );
+function change_img_header( $img_header ) {
+$img_header = ''; // Will hide the column.
+return $img_header;
+}
+```
+
+2. `wcal_reminder_email_image_value` - Used to edit the column value for the Product Image column in the {{products.cart}} merge tag. This filter will be run for each product row in the cart table displayed in the reminder emails.
+
+Parameters: 
+string $image_col - `<a>` tag containing the Image URL. Links to the abandoned cart.
+
+Example:
+```
+add_filter( 'wcal_reminder_email_image_value', 'change_img_value', 10, 1 );
+function change_img_value( $img_col ) {
+$img_col= ''; // Hide the column.
+return $img_col;
+}
+```
+
+When both the above filters return blank values, the Product Image column will be hidden in the reminder email.
+
+***
+**Hide/Edit the Product Name column in the reminder emails:**
+1. `wcal_reminder_email_product_header` - Used to edit the column name for the Product Name column in the {{products.cart}} merge tag.
+
+Parameters: string $product_name_header - Column Name for Product Name.
+
+Example:
+```
+add_filter( 'wcal_reminder_email_product_header', 'change_name_header', 10, 1 );
+function change_name_header( $name_header ) {
+$name_header = 'Your selection'; // Will hide the column.
+return $name_header;
+}
+```
+
+2. `wcal_reminder_email_prod_value` - Used to edit the column value for the Product Name column in the {{products.cart}} merge tag. This filter will be run for each product row in the cart table displayed in the reminder emails.
+
+Parameters: 
+string $prod_col - `<a>` tag containing the Product Name. Links to the abandoned cart.
+
+Example:
+```
+add_filter( 'wcal_reminder_email_prod_value', 'change_product_name', 10, 1 );
+function change_product_name( $prod_col ) {
+$prod_col= ''; // Hide the column.
+return $prod_col;
+}
+```
+
+When both the above filters return blank values, the Product Name column will be hidden in the reminder email.
+
