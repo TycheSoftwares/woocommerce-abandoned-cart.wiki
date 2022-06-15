@@ -244,3 +244,21 @@ return $prod_col;
 When both the above filters return blank values, the Product Name column will be hidden in the reminder email.
 
 ***
+### Send custom cart link in reminder emails.
+
+`wcal_cart_link_email_before_encoding` - Allows the site admin to redirect users to custom pages instead of the WC Cart page.
+
+Parameters:
+string $wc_cart - WC Cart page link.
+int    $cart_id - Abandoned Cart ID.
+
+```
+function update_cart_link( $wc_link, $cart_id ) {
+     ... add checks as needed...
+     $wc_link = [custom link of your choice];
+     return $wc_link;
+}
+add_filters( 'wcal_cart_link_email_before_encoding', 'update_cart_link', 10, 2 );
+```
+
+***
