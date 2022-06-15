@@ -185,7 +185,9 @@ The above will send the emails for all the carts irrespective of the cart total 
 ### Hide/Edit the Product Image column in the reminder emails:
 1. `wcal_reminder_email_img_header` - Used to edit the column name for the Product Image column in the {{products.cart}} merge tag.
 
-Parameters: string $img_header - Column Name for Image.
+Parameters:
+
+string $img_header - Column Name for Image.
 
 Example:
 ```
@@ -199,6 +201,7 @@ return $img_header;
 2. `wcal_reminder_email_image_value` - Used to edit the column value for the Product Image column in the {{products.cart}} merge tag. This filter will be run for each product row in the cart table displayed in the reminder emails.
 
 Parameters: 
+
 string $image_col - `<a>` tag containing the Image URL. Links to the abandoned cart.
 
 Example:
@@ -216,7 +219,9 @@ When both the above filters return blank values, the Product Image column will b
 ### Hide/Edit the Product Name column in the reminder emails:
 1. `wcal_reminder_email_product_header` - Used to edit the column name for the Product Name column in the {{products.cart}} merge tag.
 
-Parameters: string $product_name_header - Column Name for Product Name.
+Parameters:
+
+string $product_name_header - Column Name for Product Name.
 
 Example:
 ```
@@ -230,6 +235,7 @@ return $name_header;
 2. `wcal_reminder_email_prod_value` - Used to edit the column value for the Product Name column in the {{products.cart}} merge tag. This filter will be run for each product row in the cart table displayed in the reminder emails.
 
 Parameters: 
+
 string $prod_col - `<a>` tag containing the Product Name. Links to the abandoned cart.
 
 Example:
@@ -249,7 +255,9 @@ When both the above filters return blank values, the Product Name column will be
 `wcal_cart_link_email_before_encoding` - Allows the site admin to redirect users to custom pages instead of the WC Cart page.
 
 Parameters:
+
 string $wc_cart - WC Cart page link.
+
 int    $cart_id - Abandoned Cart ID.
 
 ```
