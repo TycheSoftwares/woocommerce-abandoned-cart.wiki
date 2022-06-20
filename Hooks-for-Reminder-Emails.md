@@ -266,7 +266,7 @@ function update_cart_link( $wc_link, $cart_id ) {
      $wc_link = [custom link of your choice];
      return $wc_link;
 }
-add_filters( 'wcal_cart_link_email_before_encoding', 'update_cart_link', 10, 2 );
+add_filter( 'wcal_cart_link_email_before_encoding', 'update_cart_link', 10, 2 );
 ```
 
 ***
