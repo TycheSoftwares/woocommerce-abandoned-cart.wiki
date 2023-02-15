@@ -270,3 +270,20 @@ add_filter( 'wcal_cart_link_email_before_encoding', 'update_cart_link', 10, 2 );
 ```
 
 ***
+### Add custom style in {{products.cart}} merge tag table.
+
+`wcal_add_table_style_email` - Allows the site admin to add custom style attributes to the table added in {{products.cart}} merge tag.
+
+Parameters:
+
+string $table_custom_style - style attributes as string.
+
+```
+function change_table_style( $table_custom_style ) {
+     $table_custom_style .= 'background-color: #cde5ce;color: #000000'; // Note: always concat the style to ensure no previous data is lost.
+     return $table_custom_style;
+}
+add_filter( 'wcal_add_table_style_email', 'change_table_style', 10, 1 );
+```
+
+***
