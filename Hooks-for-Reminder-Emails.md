@@ -287,3 +287,14 @@ add_filter( 'wcal_add_table_style_email', 'change_table_style', 10, 1 );
 ```
 
 ***
+### Hide/Show Taxes in reminder emails.
+`wcal_show_taxes` - Allows site admin to choose whether taxes should be displayed in reminder emails. Default: true
+
+```
+function hide_taxes( $display ) {
+    $display = false;
+    return $display;
+}
+add_filter( 'wcal_show_taxes', 'hide_taxes', 10, 1 );
+```
+***
