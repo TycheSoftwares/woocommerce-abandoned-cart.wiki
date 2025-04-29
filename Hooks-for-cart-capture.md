@@ -25,11 +25,13 @@ return $restrict;
 ```
 The above will ensure that the plugin will not capture carts abandoned by users with administrator access.
 
-wcal_abandoned_cart_user_email - prevent spam or bot-triggered carts from cluttering your abandoned cart records.
+`wcal_abandoned_cart_user_email` - prevent spam or bot-triggered carts from cluttering your abandoned cart records.
 
-`add_filter( 'wcal_abandoned_cart_user_email' ,'wcal_abandoned_cart_user_email_callback',10, 2 );`
-`function wcal_abandoned_cart_user_email_callback ( $billing_email_restriction , $billing_email ) {`
-	`$billing_email_restriction = preg_match("/(storebotmail)/i", $billing_email ) ? true : false;`
-`return $billing_email_restriction;`
+```
+add_filter( 'wcal_abandoned_cart_user_email' ,'wcal_abandoned_cart_user_email_callback',10, 2 );
+function wcal_abandoned_cart_user_email_callback ( $billing_email_restriction , $billing_email ) {
+	``$billing_email_restriction = preg_match("/(storebotmail)/i", $billing_email ) ? true : false;
+return $billing_email_restriction;
 
-`}`
+}
+```
